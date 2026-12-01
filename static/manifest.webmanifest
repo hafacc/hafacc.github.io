@@ -1,7 +1,7 @@
 {
   "name": "hafa",
   "short_name": "hafa",
-  "description": "Open-source apps and tools, with a focus on math and geometry.",
+  "description": "Small open-source apps and libraries.",
   "start_url": "/",
   "display": "browser",
   "background_color": "#fafafa",
