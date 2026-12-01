@@ -3,19 +3,28 @@
   import FiblatLogo from "#lib/components/fiblat-logo.svelte";
   import HafaLogo from "#lib/components/hafa-logo.svelte";
   import HilbertLogo from "#lib/components/hilbert-logo.svelte";
+  import InboxLogo from "#lib/components/inbox-logo.svelte";
   import Project from "#lib/components/project.svelte";
+  import ReaderLogo from "#lib/components/reader-logo.svelte";
   import ThemeButton from "#lib/components/theme-button.svelte";
   import asciiMath from "#lib/images/ascii-math.svg";
   import colorSeparation from "#lib/images/color-separation.svg";
+  import drift from "#lib/images/drift.svg";
   import splash from "#lib/images/irina-shishkina-FMlZAUFmkvw-unsplash.jpg";
   import kip from "#lib/images/kip.svg";
+  import latr from "#lib/images/latr.svg";
   import looseRat from "#lib/images/loose-rat.svg";
+  import regionally from "#lib/images/regionally.svg";
   import remarkableLogo from "#lib/images/remarkable-logo.svg";
   import repub from "#lib/images/repub.svg";
   import scenicRoute from "#lib/images/scenic-route.svg";
   import sportGenealogy from "#lib/images/sport-genealogy.svg";
+  import subtube from "#lib/images/subtube.svg";
+  import volley from "#lib/images/volley.svg";
+  import FaAppStoreIos from "~icons/fa6-brands/app-store-ios";
   import FaChrome from "~icons/fa6-brands/chrome";
   import FaGithub from "~icons/fa6-brands/github";
+  import FaGooglePlay from "~icons/fa6-brands/google-play";
   import FaNpm from "~icons/fa6-brands/npm";
   import FaBox from "~icons/fa6-solid/box";
   import FaEnvelopeOpenText from "~icons/fa6-solid/envelope-open-text";
@@ -87,9 +96,152 @@
       </div>
       <ul class="px-4 w-full columns-1 md:columns-2 lg:columns-3 gap-6">
         <Project
+          tint="from-white to-orange-50 dark:from-zinc-800 dark:to-orange-950/30"
+          name="Reader"
+          description="A simple RSS reader that keeps your feeds on your device, with optional sync."
+          buttons={[
+            { text: "Website", href: "https://reader.hafa.cc/", icon: FaGlobe },
+            {
+              text: "Android beta",
+              href: "https://reader.hafa.cc/#beta",
+              icon: FaGooglePlay,
+            },
+            {
+              text: "Github",
+              href: "https://github.com/hafacc/reader",
+              icon: FaGithub,
+            },
+          ]}
+        >
+          <ReaderLogo width="72" height="72" />
+        </Project>
+        <Project
+          tint="from-white to-yellow-50 dark:from-zinc-800 dark:to-yellow-950/30"
+          name="SubTube"
+          description="A quiet YouTube reader built from your subscriptions, latest first, with per-channel filters for Shorts, live streams and titles. No algorithm."
+          buttons={[
+            {
+              text: "Website",
+              href: "https://subtube.hafa.cc/",
+              icon: FaGlobe,
+            },
+            {
+              text: "Android beta",
+              href: "https://subtube.hafa.cc/#beta",
+              icon: FaGooglePlay,
+            },
+            {
+              text: "App Store",
+              href: "https://apps.apple.com/app/id6819027297",
+              icon: FaAppStoreIos,
+            },
+            {
+              text: "Github",
+              href: "https://github.com/hafacc/subtube",
+              icon: FaGithub,
+            },
+          ]}
+        >
+          <img src={subtube} alt="" height="72" width="72">
+        </Project>
+        <Project
+          tint="from-white to-emerald-50 dark:from-zinc-800 dark:to-emerald-950/30"
+          name="Inbox"
+          description="Email & Todos: a Gmail client where you snooze, pin and mark mail done, on the web and Android."
+          buttons={[
+            { text: "Website", href: "https://inbox.hafa.cc/", icon: FaGlobe },
+            {
+              text: "Android beta",
+              href: "https://inbox.hafa.cc/#beta",
+              icon: FaGooglePlay,
+            },
+            {
+              text: "Github",
+              href: "https://github.com/hafacc/inbox",
+              icon: FaGithub,
+            },
+          ]}
+        >
+          <InboxLogo width="72" height="72" />
+        </Project>
+        <Project
+          tint="from-white to-blue-50 dark:from-zinc-800 dark:to-blue-950/30"
+          name="latr"
+          description="A todo list for things to do later: snooze a todo and it comes back when it's due. On the web and Android."
+          buttons={[
+            { text: "Website", href: "https://latr.hafa.cc/", icon: FaGlobe },
+            {
+              text: "Android beta",
+              href: "https://latr.hafa.cc/#beta",
+              icon: FaGooglePlay,
+            },
+            {
+              text: "Github",
+              href: "https://github.com/hafacc/latr",
+              icon: FaGithub,
+            },
+          ]}
+        >
+          <img src={latr} alt="" height="72" width="72">
+        </Project>
+        <Project
+          tint="from-white to-sky-50 dark:from-zinc-800 dark:to-sky-950/30"
+          name="Regionally"
+          description="Paint the US states into regions, then see the consensus regions from everyone's answers."
+          buttons={[
+            {
+              text: "Website",
+              href: "https://regionally.hafa.cc/",
+              icon: FaGlobe,
+            },
+            {
+              text: "Github",
+              href: "https://github.com/hafacc/regionally",
+              icon: FaGithub,
+            },
+          ]}
+        >
+          <img src={regionally} alt="" height="72" width="72">
+        </Project>
+        <Project
+          tint="from-white to-pink-50 dark:from-zinc-800 dark:to-pink-950/30"
+          name="volley"
+          description="Turn-based chat for two people: one message each, joined by a private invite link."
+          buttons={[
+            { text: "Website", href: "https://volley.hafa.cc/", icon: FaGlobe },
+            {
+              text: "Github",
+              href: "https://github.com/hafacc/volley",
+              icon: FaGithub,
+            },
+          ]}
+        >
+          <img src={volley} alt="" height="72" width="72">
+        </Project>
+        <Project
+          tint="from-white to-cyan-50 dark:from-zinc-800 dark:to-cyan-950/30"
+          name="Drift"
+          description="Control a Midea air conditioner from Android, iPhone or Mac over your home Wi-Fi, without Midea's cloud after setup."
+          buttons={[
+            { text: "Website", href: "https://drift.hafa.cc/", icon: FaGlobe },
+            {
+              text: "Android beta",
+              href: "https://drift.hafa.cc/#beta",
+              icon: FaGooglePlay,
+            },
+            {
+              text: "Github",
+              href: "https://github.com/hafacc/drift",
+              icon: FaGithub,
+            },
+          ]}
+        >
+          <img src={drift} alt="" height="72" width="72">
+        </Project>
+        <Project
           tint="from-white to-cyan-50 dark:from-zinc-800 dark:to-cyan-950/30"
           name="Scenic Route"
-          description="Navigation for taking the scenic route."
+          description="Walking directions for New York, the Bay Area and St. Louis that favor nicer routes over the fastest."
           buttons={[
             { text: "Website", href: "https://scenic.hafa.cc/", icon: FaGlobe },
             {
@@ -104,7 +256,7 @@
         <Project
           tint="from-white to-amber-50 dark:from-zinc-800 dark:to-amber-950/30"
           name="Sport Genealogy"
-          description="A family tree of sports, as both a website and a poster."
+          description="A family tree of ball sports, as both a website and a poster."
           buttons={[
             { text: "Website", href: "https://sport.hafa.cc/", icon: FaGlobe },
             {
@@ -315,9 +467,14 @@
         </Project>
         <Project
           tint="from-white to-violet-50 dark:from-zinc-800 dark:to-violet-950/30"
-          name="rmapi-js"
-          description="JavaScript implementation of the reMarkable cloud API."
+          name="rmapi"
+          description="reMarkable cloud client in Rust, with bindings for JavaScript (WebAssembly) and Kotlin."
           buttons={[
+            {
+              text: "Crates",
+              href: "https://crates.io/crates/rmapi-rs",
+              icon: FaBox,
+            },
             {
               text: "NPM",
               href: "https://www.npmjs.com/package/rmapi-js",
@@ -325,7 +482,7 @@
             },
             {
               text: "Github",
-              href: "https://github.com/erikbrinkman/rmapi-js",
+              href: "https://github.com/hafacc/rmapi",
               icon: FaGithub,
             },
           ]}
