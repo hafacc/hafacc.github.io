@@ -20,7 +20,7 @@
     "@iconify-json/fa6-brands": "^1.2.6",
     "@iconify-json/fa6-solid": "^1.2.4",
     "@iconify-json/simple-icons": "^1.2.104",
-    "@iconify-json/tabler": "^1.2.41",
+    "@iconify-json/tabler": "^1.2.47",
     "@sveltejs/adapter-static": "^4.0.1",
     "@sveltejs/kit": "^3.0.1",
     "@sveltejs/vite-plugin-svelte": "^7.3.2",
