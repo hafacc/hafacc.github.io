@@ -72,7 +72,7 @@ html[data-scroll="true"] .scroll-hide {
     .reveal {
       animation: reveal linear both;
       animation-timeline: view();
-      animation-range: cover 0% cover 40%;
+      animation-range: cover 8rem cover 20rem;
     }
   }
 }
