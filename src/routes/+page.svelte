@@ -1,8 +1,6 @@
 <script lang="ts">
   import { onMount } from "svelte";
-  import FiblatLogo from "#lib/components/fiblat-logo.svelte";
   import HafaLogo from "#lib/components/hafa-logo.svelte";
-  import HilbertLogo from "#lib/components/hilbert-logo.svelte";
   import InboxLogo from "#lib/components/inbox-logo.svelte";
   import Project from "#lib/components/project.svelte";
   import ReaderLogo from "#lib/components/reader-logo.svelte";
@@ -27,7 +25,6 @@
   import FaGooglePlay from "~icons/fa6-brands/google-play";
   import FaNpm from "~icons/fa6-brands/npm";
   import FaBox from "~icons/fa6-solid/box";
-  import FaEnvelopeOpenText from "~icons/fa6-solid/envelope-open-text";
   import FaFilePdf from "~icons/fa6-solid/file-pdf";
   import FaGlobe from "~icons/fa6-solid/globe";
   import SiPolars from "~icons/simple-icons/polars";
@@ -82,19 +79,9 @@
     </h1>
   </div>
   <main class="min-h-screen max-w-4xl mx-auto flex flex-col items-center pb-32">
-    <section aria-labelledby="apps" class="w-full">
-      <div class="reveal flex flex-col items-center gap-3 py-8 mt-4">
-        <h2
-          id="apps"
-          class="text-4xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100"
-        >
-          Apps
-        </h2>
-        <span
-          class="h-1 w-16 rounded-full bg-linear-to-r from-teal-400 to-teal-500"
-        ></span>
-      </div>
-      <ul class="px-4 w-full columns-1 md:columns-2 lg:columns-3 gap-6">
+    <section aria-labelledby="projects" class="w-full">
+      <h2 id="projects" class="sr-only">Apps and libraries</h2>
+      <ul class="px-4 pt-12 w-full columns-1 md:columns-2 lg:columns-3 gap-6">
         <Project
           tint="from-white to-orange-50 dark:from-zinc-800 dark:to-orange-950/30"
           name="Reader"
@@ -384,21 +371,6 @@
         >
           <span class="text-6xl">🎹</span>
         </Project>
-      </ul>
-    </section>
-    <section aria-labelledby="libraries" class="w-full">
-      <div class="reveal flex flex-col items-center gap-3 py-8 mt-4">
-        <h2
-          id="libraries"
-          class="text-4xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100"
-        >
-          Libraries
-        </h2>
-        <span
-          class="h-1 w-16 rounded-full bg-linear-to-r from-teal-400 to-teal-500"
-        ></span>
-      </div>
-      <ul class="px-4 w-full columns-1 md:columns-2 lg:columns-3 gap-6">
         <Project
           tint="from-white to-sky-50 dark:from-zinc-800 dark:to-sky-950/30"
           name="d3-dag"
@@ -420,50 +392,6 @@
             class="size-18 text-sky-600 dark:text-sky-400"
             aria-hidden="true"
           />
-        </Project>
-        <Project
-          tint="from-white to-indigo-50 dark:from-zinc-800 dark:to-indigo-950/30"
-          name="mhtml-stream"
-          description="Parse MHTML data as a stream using WHATWG streams and async iterators."
-          buttons={[
-            {
-              text: "NPM",
-              href: "https://www.npmjs.com/package/mhtml-stream",
-              icon: FaNpm,
-            },
-            {
-              text: "Github",
-              href: "https://github.com/erikbrinkman/mhtml-stream",
-              icon: FaGithub,
-            },
-          ]}
-        >
-          <FaEnvelopeOpenText
-            class="size-18 text-indigo-600 dark:text-indigo-400"
-            aria-hidden="true"
-          />
-        </Project>
-        <Project
-          tint="from-white to-teal-50 dark:from-zinc-800 dark:to-teal-950/30"
-          name="teapub"
-          description="Pure TypeScript library for generating ePub files from preact components."
-          buttons={[
-            {
-              text: "NPM",
-              href: "https://www.npmjs.com/package/teapub",
-              icon: FaNpm,
-            },
-            {
-              text: "Github",
-              href: "https://github.com/erikbrinkman/teapub",
-              icon: FaGithub,
-            },
-          ]}
-        >
-          <span class="flex gap-3 text-6xl">
-            <span>🫖</span>
-            <span>🍺</span>
-          </span>
         </Project>
         <Project
           tint="from-white to-violet-50 dark:from-zinc-800 dark:to-violet-950/30"
@@ -518,90 +446,6 @@
           />
         </Project>
         <Project
-          tint="from-white to-blue-50 dark:from-zinc-800 dark:to-blue-950/30"
-          name="cfr"
-          description="Counterfactual regret minimization solver for two-player zero-sum games with incomplete information, as a Rust library and binary."
-          buttons={[
-            {
-              text: "Crates",
-              href: "https://crates.io/crates/cfr",
-              icon: FaBox,
-            },
-            {
-              text: "Github",
-              href: "https://github.com/erikbrinkman/cfr",
-              icon: FaGithub,
-            },
-          ]}
-        >
-          <span class="text-6xl">🃏</span>
-        </Project>
-        <Project
-          tint="from-white to-teal-50 dark:from-zinc-800 dark:to-teal-950/30"
-          name="fiblat"
-          description="Small python package for generating uniformly spaced points on a sphere."
-          buttons={[
-            {
-              text: "PyPI",
-              href: "https://pypi.org/project/fiblat/",
-              icon: SiPypi,
-            },
-            {
-              text: "Github",
-              href: "https://github.com/hafacc/fibonacci_lattice",
-              icon: FaGithub,
-            },
-          ]}
-        >
-          <FiblatLogo
-            width="72"
-            height="72"
-            class="text-teal-600 dark:text-teal-400"
-          />
-        </Project>
-        <Project
-          tint="from-white to-indigo-50 dark:from-zinc-800 dark:to-indigo-950/30"
-          name="hilbert-bytes"
-          description="Python library for converting between d-dimensional points and their index on a Hilbert curve."
-          buttons={[
-            {
-              text: "PyPI",
-              href: "https://pypi.org/project/hilbert-bytes/",
-              icon: SiPypi,
-            },
-            {
-              text: "Github",
-              href: "https://github.com/hafacc/hilbert-bytes",
-              icon: FaGithub,
-            },
-          ]}
-        >
-          <HilbertLogo
-            width="72"
-            height="72"
-            class="text-indigo-600 dark:text-indigo-400"
-          />
-        </Project>
-        <Project
-          tint="from-white to-sky-50 dark:from-zinc-800 dark:to-sky-950/30"
-          name="homeotopy"
-          description="Python library for computing homeomorphisms between common continuous spaces."
-          buttons={[
-            {
-              text: "PyPI",
-              href: "https://pypi.org/project/homeotopy/",
-              icon: SiPypi,
-            },
-            {
-              text: "Github",
-              href: "https://github.com/hafacc/homeotopy",
-              icon: FaGithub,
-            },
-          ]}
-        >
-          <span class="text-6xl">🍩</span>
-        </Project>
-        <Project
           tint="from-white to-violet-50 dark:from-zinc-800 dark:to-violet-950/30"
           name="polars-avro"
           description="Polars IO plugin for reading and writing Apache Avro files, built on arrow-avro."
@@ -619,25 +463,6 @@
           ]}
         >
           <SiPolars class="size-18 text-[#0075ff]" aria-hidden="true" />
-        </Project>
-        <Project
-          tint="from-white to-cyan-50 dark:from-zinc-800 dark:to-cyan-950/30"
-          name="scarfs"
-          description="Find an approximate fixed point of a bounded vector-valued function."
-          buttons={[
-            {
-              text: "PyPI",
-              href: "https://pypi.org/project/scarfs/",
-              icon: SiPypi,
-            },
-            {
-              text: "Github",
-              href: "https://github.com/erikbrinkman/scarfs",
-              icon: FaGithub,
-            },
-          ]}
-        >
-          <span class="text-6xl">🧣</span>
         </Project>
       </ul>
     </section>
