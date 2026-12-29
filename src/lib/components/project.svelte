@@ -1,36 +1,29 @@
 <script lang="ts">
-  import type { Component, Snippet } from "svelte";
-  import type { SVGAttributes } from "svelte/elements";
+  import type { Project } from "#lib/projects.ts";
 
-  interface Button {
-    text: string;
-    href: string;
-    icon: Component<SVGAttributes<SVGSVGElement>>;
-  }
-
-  let {
-    name,
-    description,
-    buttons,
-    tint = "from-white to-zinc-100 dark:from-zinc-800 dark:to-zinc-700/40",
-    children,
-  }: {
-    name: string;
-    description: string;
-    buttons: Button[];
-    tint?: string;
-    children?: Snippet;
-  } = $props();
+  let { name, description, tint, artwork, buttons }: Project = $props();
 </script>
 
 <li
-  class="reveal mb-6 break-inside-avoid flex flex-col rounded-xl overflow-hidden bg-white ring-1 ring-zinc-200 shadow-sm transition-shadow hover:shadow-md hover:ring-2 hover:ring-teal-400/50 dark:bg-zinc-800 dark:ring-zinc-700/50 dark:shadow-none"
+  class="reveal flex flex-col rounded-xl overflow-hidden bg-white ring-1 ring-zinc-200 shadow-sm transition-shadow hover:shadow-md hover:ring-2 hover:ring-teal-400/50 dark:bg-zinc-800 dark:ring-zinc-700/50 dark:shadow-none"
 >
   <div
     class="bg-linear-to-br {tint} h-40 flex shrink-0 justify-center items-center"
     aria-hidden="true"
   >
-    {@render children?.()}
+    {#if "src" in artwork}
+      <img
+        src={artwork.src}
+        alt=""
+        height="72"
+        width="72"
+        class={artwork.class}
+      >
+    {:else if "icon" in artwork}
+      <artwork.icon class="size-18 {artwork.class}" aria-hidden="true" />
+    {:else}
+      <span class="text-6xl">{artwork.emoji}</span>
+    {/if}
   </div>
   <div class="flex flex-col gap-4 p-4">
     <h3
